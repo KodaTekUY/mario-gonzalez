@@ -53,7 +53,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-[22px] border-t border-paper/10 text-[0.82rem] text-paper/50 text-center">
-          © {year} {siteConfig.nombre} · Montevideo, Uruguay
+          © {year == 2026 ? year : ('2026 - ' + year)} {siteConfig.nombre} · Uruguay
         </div>
       </div>
     </footer>
