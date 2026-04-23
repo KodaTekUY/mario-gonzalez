@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{NOMBRE}} — Pintura, Albañilería y Reformas · Montevideo y Costa de Oro</title>
+  <meta name="description" content="Servicios de pintura interior y exterior, albañilería, humedad y reformas en Montevideo, Costa de Oro y Canelones. Más de {{AÑOS}} años de experiencia. Presupuesto sin cargo por WhatsApp." />
+  <meta name="theme-color" content="#1a1613" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{NOMBRE}} — Pintura y Albañilería en Montevideo y Costa de Oro" />
+  <meta property="og:description" content="Trabajos prolijos, presupuesto sin cargo y atención directa. Pintura, revoque, humedad y reformas." />
+  <meta property="og:locale" content="es_UY" />
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2553a'/%3E%3Ctext x='50%25' y='54%25' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23f7f3ec' dominant-baseline='middle'%3EP%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- LocalBusiness schema: mejora SEO local -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "{{NOMBRE}}",
+    "image": "",
+    "description": "Pintura, albañilería y reformas en Montevideo, Costa de Oro y Canelones.",
+    "telephone": "+598{{TELEFONO}}",
+    "priceRange": "$$",
+    "areaServed": ["Montevideo", "Canelones", "Costa de Oro"],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Montevideo",
+      "addressCountry": "UY"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --bg-deep: #ece5d6;
+      --ink: #1a1613;
+      --ink-soft: #4a4038;
+      --paper: #fbf8f1;
+      --accent: #c2553a;
+      --accent-deep: #a1402a;
+      --olive: #5f6a3c;
+      --line: rgba(26, 22, 19, 0.14);
+      --shadow-sm: 0 1px 2px rgba(26, 22, 19, 0.06);
+      --shadow: 0 14px 40px -18px rgba(26, 22, 19, 0.35);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Textura sutil de papel/pared */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: multiply;
+    }
+
+    main, header, footer { position: relative; z-index: 2; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Tipografía display */
+    h1, h2, h3, .display {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    /* ====== HEADER ====== */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(244, 239, 230, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      z-index: 50;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fraunces', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      background: var(--accent);
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      color: var(--paper);
+      font-size: 1.1rem;
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,.15);
+    }
+    .nav-links { display: none; gap: 28px; }
+    .nav-links a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 0.93rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .2s, background .2s;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
+    }
+    .btn-whatsapp:hover { background: #1fb457; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(37,211,102,.35); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+    }
+    .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+    /* ====== HERO ====== */
+    .hero {
+      padding: 56px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+    }
+    .eyebrow .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #27a147;
+      box-shadow: 0 0 0 3px rgba(39, 161, 71, 0.18);
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 4.6rem);
+      margin-bottom: 22px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+    .hero p.lead {
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+      max-width: 520px;
+      margin-bottom: 32px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .trust-item { display: flex; flex-direction: column; }
+    .trust-num {
+      font-family: 'Fraunces', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .trust-label { font-size: 0.83rem; color: var(--ink-soft); margin-top: 4px; }
+
+    /* Visual compositing hero */
+    .hero-visual {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .swatch {
+      position: absolute;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .swatch-1 {
+      top: 0; left: 0;
+      width: 68%; height: 68%;
+      background: linear-gradient(135deg, #d9653f 0%, #b94628 100%);
+      transform: rotate(-3deg);
+    }
+    .swatch-2 {
+      bottom: 0; right: 0;
+      width: 62%; height: 58%;
+      background: linear-gradient(135deg, #4a5236 0%, #2f3521 100%);
+      transform: rotate(2deg);
+    }
+    .swatch-3 {
+      top: 25%; right: 6%;
+      width: 38%; height: 32%;
+      background: linear-gradient(135deg, #f4efe6 0%, #ddd3bd 100%);
+      border: 1px solid var(--line);
+      transform: rotate(-6deg);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .swatch-label {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--ink);
+      text-align: center;
+    }
+    .swatch-badge {
+      position: absolute;
+      bottom: -8px;
+      left: 10%;
+      background: var(--paper);
+      padding: 14px 22px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      transform: rotate(-2deg);
+      z-index: 3;
+    }
+    .swatch-badge strong {
+      font-family: 'Fraunces', serif;
+      font-size: 1.2rem;
+      display: block;
+    }
+    .swatch-badge span { font-size: 0.82rem; color: var(--ink-soft); }
+
+    /* ====== SERVICIOS ====== */
+    .section { padding: 88px 0; }
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 56px;
+    }
+    .section-kicker {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .section h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 18px;
+    }
+    .section h2 em { font-style: italic; font-weight: 400; }
+    .section-head p {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+    }
+
+    .services {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+      border-color: transparent;
+    }
+    .service-card.featured {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .service-card.featured .service-icon-bg {
+      background: rgba(255,255,255,.08);
+      color: var(--paper);
+    }
+    .service-card.featured p { color: rgba(251, 248, 241, 0.7); }
+    .service-card.featured .service-tag {
+      background: var(--accent); color: #fff;
+      position: absolute; top: 20px; right: 20px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .service-icon-bg {
+      width: 52px; height: 52px;
+      border-radius: 13px;
+      background: var(--bg-deep);
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      color: var(--ink);
+    }
+    .service-icon-bg svg { width: 26px; height: 26px; }
+    .service-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+    .service-card p { font-size: 0.95rem; color: var(--ink-soft); }
+
+    /* ====== POR QUÉ ELEGIRME ====== */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .why-item {
+      display: flex;
+      gap: 18px;
+      padding: 22px;
+      background: var(--paper);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+    }
+    .why-item .num {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 1.8rem;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+      min-width: 42px;
+    }
+    .why-item h4 { font-family: 'Fraunces', serif; font-size: 1.15rem; margin-bottom: 6px; font-weight: 600; }
+    .why-item p { font-size: 0.95rem; color: var(--ink-soft); }
+
+    /* ====== TRABAJOS / GALERÍA ====== */
+    .gallery {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .gallery .section-kicker { color: #e5875e; }
+    .gallery h2 { color: var(--paper); }
+    .gallery .section-head p { color: rgba(251, 248, 241, 0.7); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .gallery-item {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, #3a312a 0%, #1a1613 100%);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.06);
+    }
+    .gallery-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+      opacity: 0.2;
+    }
+    .gallery-item span {
+      position: relative;
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      color: rgba(251, 248, 241, 0.35);
+      font-size: 0.95rem;
+      padding: 12px 20px;
+      border: 1px dashed rgba(251, 248, 241, 0.2);
+      border-radius: 8px;
+    }
+
+    /* ====== TESTIMONIOS ====== */
+    .testimonials {
+      background: var(--bg-deep);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .testi {
+      background: var(--paper);
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid var(--line);
+      position: relative;
+    }
+    .testi .quote {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 2.5rem;
+      line-height: 1;
+      color: var(--accent);
+      position: absolute;
+      top: 14px;
+      right: 22px;
+    }
+    .testi p {
+      font-size: 1.02rem;
+      color: var(--ink);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .testi-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--paper);
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+      font-family: 'Fraunces', serif;
+    }
+    .testi-author strong { display: block; font-size: 0.95rem; }
+    .testi-author span { font-size: 0.82rem; color: var(--ink-soft); }
+    .stars { color: #e8a733; font-size: 0.9rem; letter-spacing: 2px; }
+
+    /* ====== ZONAS ====== */
+    .zones {
+      padding: 72px 0;
+    }
+    .zones-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .zones-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .zone-tag {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .zone-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ====== CTA FINAL ====== */
+    .final-cta {
+      background: var(--accent);
+      color: var(--paper);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -20%;
+      width: 60%; height: 200%;
+      background: radial-gradient(circle, var(--accent-deep) 0%, transparent 60%);
+      opacity: 0.6;
+    }
+    .final-cta .container { position: relative; z-index: 2; }
+    .final-cta h2 {
+      font-size: clamp(2rem, 5.5vw, 3.4rem);
+      margin-bottom: 18px;
+      color: var(--paper);
+    }
+    .final-cta h2 em { font-style: italic; color: rgba(255,255,255,.85); font-weight: 400; }
+    .final-cta p {
+      font-size: 1.1rem;
+      color: rgba(251, 248, 241, 0.9);
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+    .final-cta .btn-whatsapp {
+      padding: 16px 28px;
+      font-size: 1rem;
+    }
+    .final-cta .btn-ghost {
+      border-color: var(--paper);
+      color: var(--paper);
+      padding: 16px 28px;
+      font-size: 1rem;
+    }
+    .final-cta .btn-ghost:hover {
+      background: var(--paper);
+      color: var(--accent);
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: var(--ink);
+      color: rgba(251, 248, 241, 0.7);
+      padding: 48px 0 28px;
+      font-size: 0.9rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+    footer h5 {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      color: var(--paper);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    footer a { color: rgba(251, 248, 241, 0.7); text-decoration: none; display: block; padding: 3px 0; transition: color .2s; }
+    footer a:hover { color: var(--accent); }
+    .footer-bottom {
+      padding-top: 22px;
+      border-top: 1px solid rgba(251, 248, 241, 0.1);
+      font-size: 0.82rem;
+      color: rgba(251, 248, 241, 0.5);
+      text-align: center;
+    }
+
+    /* WhatsApp flotante */
+    .wa-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 58px;
+      height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+      z-index: 100;
+      transition: transform .2s;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    .wa-float:hover { transform: scale(1.08); }
+    .wa-float svg { width: 30px; height: 30px; color: #fff; }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45); }
+      50% { box-shadow: 0 8px 32px rgba(37, 211, 102, 0.7); }
+    }
+
+    /* Animaciones entrada */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ====== RESPONSIVE ====== */
+    @media (min-width: 720px) {
+      .nav-links { display: flex; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+      .testi-grid { grid-template-columns: repeat(2, 1fr); }
+      .zones-list { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+    }
+    @media (min-width: 960px) {
+      .hero { padding: 80px 0 120px; }
+      .hero-grid { grid-template-columns: 1.15fr 1fr; gap: 72px; }
+      .service-grid { grid-template-columns: repeat(3, 1fr); }
+      .service-card.featured { grid-column: span 1; }
+      .service-card.featured.wide { grid-column: span 2; }
+      .zones-layout { grid-template-columns: 1.2fr 1fr; gap: 64px; }
+      .final-cta { padding: 110px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-mark">P</span>
+        {{NOMBRE}}
+      </a>
+      <nav class="nav-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#trabajos">Trabajos</a>
+        <a href="#testimonios">Opiniones</a>
+        <a href="#zonas">Zonas</a>
+      </nav>
+      <a href="https://wa.me/598{{TELEFONO}}?text=Hola%2C%20vi%20tu%20web%20y%20quiero%20un%20presupuesto" class="btn btn-whatsapp" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="reveal">
+            <div class="eyebrow"><span class="dot"></span> Disponible esta semana</div>
+            <h1>Pintura y albañilería <em>bien hechas</em>, en tu casa.</h1>
+            <p class="lead">
+              Más de {{AÑOS}} años trabajando en Montevideo, Costa de Oro y Canelones.
+              Pintura interior y exterior, revoque, humedad, reformas y mantenimiento.
+              <strong>Presupuesto sin cargo.</strong>
+            </p>
+            <div class="hero-ctas">
+              <a href="https://wa.me/598{{TELEFONO}}?text=Hola%2C%20quiero%20un%20presupuesto" class="btn btn-whatsapp" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+                Pedir presupuesto
+              </a>
+              <a href="tel:+598{{TELEFONO}}" class="btn btn-ghost">Llamar directo</a>
+            </div>
+
+            <div class="hero-trust">
+              <div class="trust-item">
+                <span class="trust-num">{{AÑOS}}+</span>
+                <span class="trust-label">años de oficio</span>
+              </div>
+              <div class="trust-item">
+                <span class="trust-num">+{{TRABAJOS}}</span>
+                <span class="trust-label">trabajos realizados</span>
+              </div>
+              <div class="trust-item">
+                <span class="trust-num">100%</span>
+                <span class="trust-label">presupuesto sin cargo</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal">
+            <div class="swatch swatch-1"></div>
+            <div class="swatch swatch-2"></div>
+            <div class="swatch swatch-3">
+              <span class="swatch-label">Cada obra,<br>un detalle a la vez.</span>
+            </div>
+            <div class="swatch-badge">
+              <strong>★ 4,9 / 5</strong>
+              <span>según clientes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SERVICIOS ========== -->
+    <section class="section services" id="servicios">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Servicios</div>
+          <h2>Todo lo que <em>necesita tu casa</em>, un solo oficio.</h2>
+          <p>Me especializo en pintura, pero también hago albañilería, tratamiento de humedad y reformas chicas. Si tenés varios arreglos pendientes, los resolvés en una sola coordinación.</p>
+        </div>
+
+        <div class="service-grid">
+          <!-- Servicio destacado: PINTURA -->
+          <div class="service-card featured wide reveal">
+            <span class="service-tag">Especialidad</span>
+            <div class="service-icon-bg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6h6"/><rect x="14" y="2" width="6" height="6" rx="1"/><path d="M14 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M10 11v11"/><path d="M7 15h6"/></svg>
+            </div>
+            <h3>Pintura interior y exterior</h3>
+            <p>Látex, esmalte, barnices, impermeabilizantes. Preparación completa de superficies: masillado, lijado y sellado. Terminaciones prolijas y parejas, con cuidado del mobiliario.</p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon-bg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><rect x="9" y="9" width="2" height="2"/><rect x="9" y="13" width="2" height="2"/><rect x="9" y="17" width="2" height="2"/></svg>
+            </div>
+            <h3>Albañilería general</h3>
+            <p>Revoque grueso y fino, colocación de cerámicas y porcelanato, tabiques, aberturas, reparaciones.</p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon-bg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </div>
+            <h3>Humedad e impermeabilización</h3>
+            <p>Tratamiento de humedad por capilaridad y filtraciones. Impermeabilización de techos, azoteas y terrazas.</p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon-bg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h3>Reformas y mantenimiento</h3>
+            <p>Arreglos generales, cambios de pisos, revestimientos, ampliaciones chicas y mantenimiento periódico.</p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon-bg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M3 6h18"/><path d="M3 18h18"/></svg>
+            </div>
+            <h3>Cielorrasos y revestimientos</h3>
+            <p>Cielorrasos de yeso y durlock, reparación de grietas, molduras y terminaciones decorativas.</p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon-bg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Trabajos urgentes</h3>
+            <p>Filtraciones, roturas, arreglos previos a mudanzas o ventas. Respuesta rápida por WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== POR QUÉ ELEGIRME ========== -->
+    <section class="section" id="por-que">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Por qué me eligen</div>
+          <h2>Trabajo <em>honesto</em>, sin sorpresas.</h2>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-item reveal">
+            <span class="num">01</span>
+            <div>
+              <h4>Presupuesto claro y sin cargo</h4>
+              <p>Voy a ver la obra, te paso el detalle por escrito y lo que hablamos es lo que se paga. Sin letra chica.</p>
+            </div>
+          </div>
+          <div class="why-item reveal">
+            <span class="num">02</span>
+            <div>
+              <h4>Prolijidad dentro y fuera</h4>
+              <p>Cubrimos muebles, protegemos pisos y dejamos el lugar limpio al cerrar cada jornada. Se nota al entrar.</p>
+            </div>
+          </div>
+          <div class="why-item reveal">
+            <span class="num">03</span>
+            <div>
+              <h4>Respondo cuando escribís</h4>
+              <p>Atiendo el WhatsApp yo mismo. Nada de call centers ni rebotes entre tres personas distintas.</p>
+            </div>
+          </div>
+          <div class="why-item reveal">
+            <span class="num">04</span>
+            <div>
+              <h4>Materiales de primera</h4>
+              <p>Trabajo con marcas conocidas (Sherwin Williams, Inca, Incacril). Podemos ajustar según tu presupuesto.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== GALERÍA ========== -->
+    <section class="section gallery" id="trabajos">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Trabajos</div>
+          <h2>Fotos de obras <em>recientes</em>.</h2>
+          <p>El mejor presupuesto se ve, no se cuenta. Algunos trabajos de los últimos meses.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item reveal"><span>Reemplazar por foto 1</span></div>
+          <div class="gallery-item reveal"><span>Reemplazar por foto 2</span></div>
+          <div class="gallery-item reveal"><span>Reemplazar por foto 3</span></div>
+          <div class="gallery-item reveal"><span>Reemplazar por foto 4</span></div>
+          <div class="gallery-item reveal"><span>Reemplazar por foto 5</span></div>
+          <div class="gallery-item reveal"><span>Reemplazar por foto 6</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TESTIMONIOS ========== -->
+    <section class="section testimonials" id="testimonios">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Opiniones</div>
+          <h2>Lo que dicen <em>quienes ya me contrataron</em>.</h2>
+        </div>
+
+        <div class="testi-grid">
+          <div class="testi reveal">
+            <span class="quote">“</span>
+            <div class="stars">★★★★★</div>
+            <p style="margin-top:14px;">{{TESTIMONIO_1}}</p>
+            <div class="testi-author">
+              <div class="testi-avatar">{{INICIAL_1}}</div>
+              <div>
+                <strong>{{CLIENTE_1}}</strong>
+                <span>{{ZONA_1}}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi reveal">
+            <span class="quote">“</span>
+            <div class="stars">★★★★★</div>
+            <p style="margin-top:14px;">{{TESTIMONIO_2}}</p>
+            <div class="testi-author">
+              <div class="testi-avatar">{{INICIAL_2}}</div>
+              <div>
+                <strong>{{CLIENTE_2}}</strong>
+                <span>{{ZONA_2}}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi reveal">
+            <span class="quote">“</span>
+            <div class="stars">★★★★★</div>
+            <p style="margin-top:14px;">{{TESTIMONIO_3}}</p>
+            <div class="testi-author">
+              <div class="testi-avatar">{{INICIAL_3}}</div>
+              <div>
+                <strong>{{CLIENTE_3}}</strong>
+                <span>{{ZONA_3}}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi reveal">
+            <span class="quote">“</span>
+            <div class="stars">★★★★★</div>
+            <p style="margin-top:14px;">{{TESTIMONIO_4}}</p>
+            <div class="testi-author">
+              <div class="testi-avatar">{{INICIAL_4}}</div>
+              <div>
+                <strong>{{CLIENTE_4}}</strong>
+                <span>{{ZONA_4}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ZONAS ========== -->
+    <section class="section zones" id="zonas">
+      <div class="container">
+        <div class="zones-layout">
+          <div class="reveal">
+            <div class="section-kicker">Dónde trabajo</div>
+            <h2>Montevideo, Costa de Oro <em>y todo Canelones</em>.</h2>
+            <p style="color: var(--ink-soft); margin-top: 16px;">
+              Atiendo toda la zona metropolitana. Si estás fuera de estas localidades, escribime igual: muchas veces podemos coordinar.
+            </p>
+          </div>
+
+          <div class="zones-list reveal">
+            <span class="zone-tag">Montevideo</span>
+            <span class="zone-tag">Ciudad de la Costa</span>
+            <span class="zone-tag">Solymar</span>
+            <span class="zone-tag">Lagomar</span>
+            <span class="zone-tag">El Pinar</span>
+            <span class="zone-tag">Atlántida</span>
+            <span class="zone-tag">Parque del Plata</span>
+            <span class="zone-tag">La Floresta</span>
+            <span class="zone-tag">Pando</span>
+            <span class="zone-tag">Canelones</span>
+            <span class="zone-tag">Las Piedras</span>
+            <span class="zone-tag">Salinas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA FINAL ========== -->
+    <section class="final-cta">
+      <div class="container reveal">
+        <h2>¿Listo para <em>arrancar</em>?</h2>
+        <p>Contame qué necesitás por WhatsApp y coordinamos una visita para que veas el presupuesto antes de decidir. Sin compromiso.</p>
+        <div class="hero-ctas">
+          <a href="https://wa.me/598{{TELEFONO}}?text=Hola%2C%20quiero%20un%20presupuesto" class="btn btn-whatsapp" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+            Escribir por WhatsApp
+          </a>
+          <a href="tel:+598{{TELEFONO}}" class="btn btn-ghost">Llamar al {{TELEFONO_VISUAL}}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h5>{{NOMBRE}}</h5>
+          <p style="max-width:420px;">Pintura, albañilería y reformas en Montevideo, Costa de Oro y Canelones. Presupuestos sin cargo, atención directa.</p>
+        </div>
+        <div>
+          <h5>Contacto</h5>
+          <a href="tel:+598{{TELEFONO}}">{{TELEFONO_VISUAL}}</a>
+          <a href="https://wa.me/598{{TELEFONO}}" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+        </div>
+        <div>
+          <h5>Horario</h5>
+          <p>Lunes a Sábado</p>
+          <p>8:00 – 19:00 hs</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © <span id="year"></span> {{NOMBRE}} · Montevideo, Uruguay
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <a href="https://wa.me/598{{TELEFONO}}?text=Hola%2C%20quiero%20un%20presupuesto" class="wa-float" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+  </a>
+
+  <script>
+    // Año actual en el footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('in'), i * 60);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

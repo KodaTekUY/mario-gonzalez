@@ -1,0 +1,12 @@
+# Next
+.next/
+
+# Build output
+dist/
+build/
+
+# Dependency directories
+node_modules/
+
+# Local env files
+.env
